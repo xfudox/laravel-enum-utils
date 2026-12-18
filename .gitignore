@@ -1,0 +1,7 @@
+# AI Agent Custom Context wiring
+AGENTS.md
+CLAUDE.md
+.claude/
+.gemini/
+.agents/
+.envrc
