@@ -76,7 +76,9 @@ test:
   script:
     - composer require --no-update "illuminate/support:^${LARAVEL_VERSION}.0"
     - composer require --no-update --dev "orchestra/testbench:^${TESTBENCH_VERSION}.0"
-    - composer update --prefer-dist --no-progress
+    # Laravel 11 is end of life. Its releases have security advisories, and
+    # Composer 2.9 blocks them by default. Skip the block for compatibility tests.
+    - if [ "${LARAVEL_VERSION}" = "11" ]; then composer update --prefer-dist --no-progress --no-security-blocking; else composer update --prefer-dist --no-progress; fi
     - composer test
 
 coverage:
