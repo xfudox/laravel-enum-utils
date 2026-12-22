@@ -27,7 +27,7 @@ The package service provider (`Xfudox\LaravelEnumUtils\LaravelEnumUtilsServicePr
 
 ## Usage
 
-The scaffold adds the package service provider only. Features are added as the related issues are implemented. When a feature is available, add its trait or attribute to your own enum:
+Add the package trait or attribute to your own enum:
 
 ```php
 use Xfudox\LaravelEnumUtils\...;
@@ -37,6 +37,28 @@ enum Status: string
     // Add the package trait or attribute here.
 }
 ```
+
+### Arrayable
+
+Add the `Arrayable` trait to list the enum cases as arrays. It works with string-backed, int-backed, and pure enums.
+
+```php
+use Xfudox\LaravelEnumUtils\Concerns\Arrayable;
+
+enum Status: string
+{
+    use Arrayable;
+
+    case Draft = 'draft';
+    case Published = 'published';
+}
+
+Status::names();   // ['Draft', 'Published']
+Status::values();  // ['draft', 'published']
+Status::toArray(); // ['Draft' => 'draft', 'Published' => 'published']
+```
+
+For a pure enum, `values()` returns the case objects and `toArray()` maps each name to its case object.
 
 ## Testing
 
