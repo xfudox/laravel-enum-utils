@@ -5,3 +5,13 @@ CLAUDE.md
 .gemini/
 .agents/
 .envrc
+
+# Package dependencies and tooling
+/vendor/
+/.composer-cache/
+
+# Test artifacts
+/.phpunit.cache/
+/.phpunit.result.cache
+/coverage.txt
+/coverage.xml

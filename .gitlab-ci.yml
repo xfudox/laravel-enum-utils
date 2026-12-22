@@ -1,0 +1,120 @@
+stages:
+  - lint
+  - test
+  - coverage
+
+variables:
+  COMPOSER_NO_INTERACTION: "1"
+  COMPOSER_CACHE_DIR: "$CI_PROJECT_DIR/.composer-cache"
+
+.composer-setup:
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git unzip
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer --version=2.9.5
+
+lint:pint:
+  stage: lint
+  image: php:8.2-cli-bookworm
+  extends: .composer-setup
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  cache:
+    key:
+      files:
+        - composer.lock
+      prefix: lint-pint
+    paths:
+      - vendor/
+      - .composer-cache/
+  script:
+    - composer install --prefer-dist --no-progress
+    - composer lint
+
+lint:phpstan:
+  stage: lint
+  image: php:8.2-cli-bookworm
+  extends: .composer-setup
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  cache:
+    key:
+      files:
+        - composer.lock
+      prefix: lint-phpstan
+    paths:
+      - vendor/
+      - .composer-cache/
+  script:
+    - composer install --prefer-dist --no-progress
+    - composer analyse
+
+test:
+  stage: test
+  image: php:${PHP_VERSION}-cli-bookworm
+  extends: .composer-setup
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  parallel:
+    matrix:
+      - PHP_VERSION: "8.2"
+        LARAVEL_VERSION: "11"
+        TESTBENCH_VERSION: "9"
+      - PHP_VERSION: "8.2"
+        LARAVEL_VERSION: "12"
+        TESTBENCH_VERSION: "10"
+      - PHP_VERSION: "8.3"
+        LARAVEL_VERSION: "13"
+        TESTBENCH_VERSION: "11"
+  cache:
+    key:
+      files:
+        - composer.lock
+      prefix: test-php${PHP_VERSION}-laravel${LARAVEL_VERSION}-testbench${TESTBENCH_VERSION}
+    paths:
+      - vendor/
+      - .composer-cache/
+  script:
+    - composer require --no-update "illuminate/support:^${LARAVEL_VERSION}.0"
+    - composer require --no-update --dev "orchestra/testbench:^${TESTBENCH_VERSION}.0"
+    - composer update --prefer-dist --no-progress
+    - composer test
+
+coverage:
+  stage: coverage
+  image: php:8.2-cli-bookworm
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
+  allow_failure: true
+  cache:
+    key:
+      files:
+        - composer.lock
+      prefix: coverage
+    paths:
+      - vendor/
+      - .composer-cache/
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git unzip $PHPIZE_DEPS
+    - pecl install pcov && docker-php-ext-enable pcov
+    - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer --version=2.9.5
+  script:
+    - composer install --prefer-dist --no-progress
+    - vendor/bin/phpunit --coverage-text --coverage-clover=coverage.xml
+    - |
+      php -r '
+      $xml = simplexml_load_file("coverage.xml");
+      $metrics = $xml->project->metrics;
+      $total = (int) $metrics["statements"];
+      $covered = (int) $metrics["coveredstatements"];
+      $percent = $total > 0 ? $covered / $total * 100 : 0.0;
+      printf("Line coverage: %.2f%% (threshold: 80%%)\n", $percent);
+      if ($percent < 80) {
+          fwrite(STDERR, sprintf("Coverage is below the 80%% threshold: %.2f%%\n", $percent));
+      }
+      '
+  coverage: '/Line coverage: ([0-9.]+)%/'
+  artifacts:
+    when: always
+    expire_in: 1 week
+    paths:
+      - coverage.xml
