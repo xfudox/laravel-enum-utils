@@ -1,0 +1,48 @@
+{
+    "name": "xfudox/laravel-enum-utils",
+    "description": "Utilities that add features to standard PHP enums, to make them more useful and usable in Laravel projects.",
+    "type": "library",
+    "keywords": [
+        "laravel",
+        "enum",
+        "enums"
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "brianium/paratest": "^7.8",
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.20",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Xfudox\\LaravelEnumUtils\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Xfudox\\LaravelEnumUtils\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Xfudox\\LaravelEnumUtils\\LaravelEnumUtilsServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:coverage": "phpunit --coverage-text",
+        "lint": "pint --test",
+        "format": "pint",
+        "analyse": "phpstan analyse --memory-limit=1G"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

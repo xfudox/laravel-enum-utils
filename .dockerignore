@@ -1,0 +1,15 @@
+.git
+.gitignore
+.agents
+.claude
+.claude-personal
+.gemini
+.envrc
+.idea
+.vscode
+vendor
+.composer-cache
+.phpunit.cache
+.phpunit.result.cache
+coverage.xml
+coverage.txt

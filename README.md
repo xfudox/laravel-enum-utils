@@ -12,8 +12,8 @@ Features are added as the related issues are implemented. See the [issue tracker
 
 ## Requirements
 
-- PHP 8.1 or later
-- Laravel 10.x, 11.x, or 12.x
+- PHP 8.2 or later
+- Laravel 11.x, 12.x, or 13.x
 
 ## Installation
 
@@ -23,22 +23,58 @@ composer require xfudox/laravel-enum-utils
 
 > The package is not on Packagist yet. This section will be completed when the first release is published.
 
+The package service provider (`Xfudox\LaravelEnumUtils\LaravelEnumUtilsServiceProvider`) is registered automatically through Laravel package discovery.
+
+## Usage
+
+The scaffold adds the package service provider only. Features are added as the related issues are implemented. When a feature is available, add its trait or attribute to your own enum:
+
+```php
+use Xfudox\LaravelEnumUtils\...;
+
+enum Status: string
+{
+    // Add the package trait or attribute here.
+}
+```
+
+## Testing
+
+Run the test suite in Docker:
+
+```bash
+docker compose build
+docker compose run --rm app composer install
+docker compose run --rm app composer test
+```
+
+Run the code style and static analysis checks:
+
+```bash
+docker compose run --rm app composer lint
+docker compose run --rm app composer analyse
+```
+
+Run the tests with a coverage report:
+
+```bash
+docker compose run --rm app composer test:coverage
+```
+
+If your host user ID is not 1000, pass it when you build the image:
+
+```bash
+UID=$(id -u) GID=$(id -g) docker compose build
+```
+
 ## Contributing
 
-Development follows the project issues on GitLab. To work on the package locally:
+Development follows the project issues on GitLab.
 
 1. Clone the repository.
-2. Install the dependencies:
-
-   ```bash
-   composer install
-   ```
-
-3. Run the test suite:
-
-   ```bash
-   composer test
-   ```
+2. Create a branch from `main`.
+3. Install the dependencies and run the checks as described in [Testing](#testing).
+4. Open a merge request that references the issue.
 
 Please open an issue before you start a large change.
 
