@@ -3,6 +3,17 @@
     "description": "Utilities that add features to standard PHP enums, to make them more useful and usable in Laravel projects.",
     "license": "MIT",
     "type": "library",
+    "authors": [
+        {
+            "name": "Silvio Gratani",
+            "email": "silvio.gratani@gmail.com"
+        }
+    ],
+    "homepage": "https://github.com/xfudox/laravel-enum-utils",
+    "support": {
+        "issues": "https://github.com/xfudox/laravel-enum-utils/issues",
+        "source": "https://github.com/xfudox/laravel-enum-utils"
+    },
     "keywords": [
         "laravel",
         "enum",
@@ -10,7 +21,8 @@
     ],
     "require": {
         "php": "^8.2",
-        "illuminate/support": "^11.0|^12.0|^13.0"
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/translation": "^11.0|^12.0|^13.0"
     },
     "require-dev": {
         "brianium/paratest": "^7.8",
