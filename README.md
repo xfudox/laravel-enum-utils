@@ -38,6 +38,39 @@ enum Status: string
 }
 ```
 
+### Translatable
+
+Add the `TranslationKey` attribute to enum cases, and use the `Translatable` trait to return the translations. It works with string-backed and int-backed enums.
+
+```php
+use Xfudox\LaravelEnumUtils\Attributes\TranslationKey;
+use Xfudox\LaravelEnumUtils\Concerns\Translatable;
+
+enum Status: string
+{
+    use Translatable;
+
+    #[TranslationKey('enums.status.draft')]
+    case Draft = 'draft';
+
+    #[TranslationKey('enums.status.published')]
+    case Published = 'published';
+}
+
+Status::Draft->translation();          // translation for the current app locale
+Status::Draft->translation('it');      // translation for the given locale
+Status::Draft->translationsByLocale(); // ['en' => 'Draft', 'it' => 'Bozza']
+Status::translations();                // ['draft' => 'Draft', 'published' => 'Published']
+Status::translations('it');            // ['draft' => 'Bozza', 'published' => 'Pubblicato']
+```
+
+The supported locales come from `config('app.supported_locales')`. If this config value is not set, the package uses `config('app.locale')` and `config('app.fallback_locale')`, without duplicates.
+
+- `->translation()` returns the translation for the locale. If the key has no translation, it returns the case value. If the locale is not supported, it returns `null`.
+- `->translationsByLocale()` returns the translations for all supported locales, keyed by locale code. Missing translations return `null`.
+- `::translations()` returns the translations for all cases, keyed by case value. Missing translations return `null`. If the locale is not supported, every case returns `null`.
+- All methods throw `Xfudox\LaravelEnumUtils\Exceptions\MissingTranslationKey` when a case has no `TranslationKey` attribute. `::translations()` throws if any case has no attribute.
+
 ### Arrayable
 
 Add the `Arrayable` trait to list the enum cases as arrays. It works with string-backed, int-backed, and pure enums.
