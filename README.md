@@ -15,13 +15,13 @@ Features are added as the related issues are implemented. See the [issue tracker
 - PHP 8.2 or later
 - Laravel 11.x, 12.x, or 13.x
 
+Some features use Laravel application helpers, such as `app()` and `config()`. Use the package inside a full Laravel application.
+
 ## Installation
 
 ```bash
 composer require xfudox/laravel-enum-utils
 ```
-
-> The package is not on Packagist yet. This section will be completed when the first release is published.
 
 The package service provider (`Xfudox\LaravelEnumUtils\LaravelEnumUtilsServiceProvider`) is registered automatically through Laravel package discovery.
 
@@ -133,10 +133,30 @@ Development follows the project issues on GitLab.
 
 Please open an issue before you start a large change.
 
+## Versioning
+
+The package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). See the [changelog](CHANGELOG.md) for the list of changes in each release.
+
 ## Development and mirroring
 
 - Primary repository: [gitlab.com/laravel-utils1/enum-utils](https://gitlab.com/laravel-utils1/enum-utils)
-- A public GitHub mirror will host the repository for Packagist.
+- Public GitHub mirror: [github.com/xfudox/laravel-enum-utils](https://github.com/xfudox/laravel-enum-utils)
+
+Packagist reads the package from the GitHub mirror. Changes are made on GitLab and mirrored to GitHub.
+
+## Release
+
+A release is a Git tag on `main`. The tag must use the format `vMAJOR.MINOR.PATCH` (for example `v1.0.0`).
+
+1. Update `CHANGELOG.md`.
+2. Push the tag to GitLab: `git tag v1.0.0 && git push origin v1.0.0`.
+3. The GitLab CI pipeline runs the lint and test jobs for the tag.
+4. GitLab mirrors the tag to GitHub.
+5. Packagist reads the new tag from GitHub and offers the new version.
+
+## Security
+
+To report a security problem, read [SECURITY.md](SECURITY.md).
 
 ## License
 

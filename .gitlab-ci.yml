@@ -18,6 +18,8 @@ lint:pint:
   extends: .composer-setup
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
   cache:
     key:
       files:
@@ -36,6 +38,8 @@ lint:phpstan:
   extends: .composer-setup
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
   cache:
     key:
       files:
@@ -54,6 +58,8 @@ test:
   extends: .composer-setup
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_COMMIT_BRANCH == "main" && $CI_PIPELINE_SOURCE == "push"'
   parallel:
     matrix:
       - PHP_VERSION: "8.2"
@@ -74,7 +80,7 @@ test:
       - vendor/
       - .composer-cache/
   script:
-    - composer require --no-update "illuminate/support:^${LARAVEL_VERSION}.0"
+    - composer require --no-update "illuminate/support:^${LARAVEL_VERSION}.0" "illuminate/translation:^${LARAVEL_VERSION}.0"
     - composer require --no-update --dev "orchestra/testbench:^${TESTBENCH_VERSION}.0"
     # Laravel 11 is end of life. Its releases have security advisories, and
     # Composer 2.9 blocks them by default. Skip the block for compatibility tests.
