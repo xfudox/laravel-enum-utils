@@ -1,6 +1,7 @@
 {
     "name": "xfudox/laravel-enum-utils",
     "description": "Utilities that add features to standard PHP enums, to make them more useful and usable in Laravel projects.",
+    "license": "MIT",
     "type": "library",
     "keywords": [
         "laravel",

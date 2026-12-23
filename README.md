@@ -140,4 +140,4 @@ Please open an issue before you start a large change.
 
 ## License
 
-The license is not yet decided. It will be chosen in a dedicated issue and added to this file.
+The package is licensed under the [MIT License](LICENSE).
