@@ -27,7 +27,7 @@ The package service provider (`Xfudox\LaravelEnumUtils\LaravelEnumUtilsServicePr
 
 ## Usage
 
-The scaffold adds the package service provider only. Features are added as the related issues are implemented. When a feature is available, add its trait or attribute to your own enum:
+Add the package trait or attribute to your own enum:
 
 ```php
 use Xfudox\LaravelEnumUtils\...;
@@ -70,6 +70,28 @@ The supported locales come from `config('app.supported_locales')`. If this confi
 - `->translationsByLocale()` returns the translations for all supported locales, keyed by locale code. Missing translations return `null`.
 - `::translations()` returns the translations for all cases, keyed by case value. Missing translations return `null`. If the locale is not supported, every case returns `null`.
 - All methods throw `Xfudox\LaravelEnumUtils\Exceptions\MissingTranslationKey` when a case has no `TranslationKey` attribute. `::translations()` throws if any case has no attribute.
+
+### Arrayable
+
+Add the `Arrayable` trait to list the enum cases as arrays. It works with string-backed, int-backed, and pure enums.
+
+```php
+use Xfudox\LaravelEnumUtils\Concerns\Arrayable;
+
+enum Status: string
+{
+    use Arrayable;
+
+    case Draft = 'draft';
+    case Published = 'published';
+}
+
+Status::names();   // ['Draft', 'Published']
+Status::values();  // ['draft', 'published']
+Status::toArray(); // ['Draft' => 'draft', 'Published' => 'published']
+```
+
+For a pure enum, `values()` returns the case objects and `toArray()` maps each name to its case object.
 
 ## Testing
 
